@@ -1,0 +1,82 @@
+# FastAPI Product CRUD API
+
+A simple RESTful API for managing products using FastAPI, SQLAlchemy, and PostgreSQL.
+
+## Features
+
+- Create, Read, Update, and Delete (CRUD) products
+- PostgreSQL database integration via SQLAlchemy ORM
+- CORS enabled for frontend integration (default: `http://localhost:5173`)
+- Health check endpoint
+
+## Project Structure
+
+```
+.
+├── database.py
+├── databaseModels.py
+├── main.py
+├── schema.py
+├── .gitignore
+└── myENV/ (virtual environment)
+```
+
+## Requirements
+
+- Python 3.8+
+- PostgreSQL
+- [FastAPI](https://fastapi.tiangolo.com/)
+- [SQLAlchemy](https://www.sqlalchemy.org/)
+- [Uvicorn](https://www.uvicorn.org/)
+- [Pydantic](https://pydantic-docs.helpmanual.io/)
+
+Install dependencies:
+
+```sh
+pip install fastapi sqlalchemy psycopg2-binary uvicorn pydantic
+```
+
+## Database Setup
+
+Update the `DB_URL` in [`database.py`](database.py) to match your PostgreSQL credentials:
+
+```python
+DB_URL = "postgresql://<username>:<password>@localhost:5432/<database>"
+```
+
+Create the database in PostgreSQL if it does not exist.
+
+## Running the API
+
+Activate your virtual environment and run:
+
+```sh
+uvicorn main:app --reload
+```
+
+The API will be available at [http://localhost:8000](http://localhost:8000).
+
+## API Endpoints
+
+- `GET /` — Root endpoint
+- `GET /products` — List all products
+- `GET /products/{product_id}` — Get a single product by ID
+- `POST /products` — Create a new product
+- `PUT /products/{product_id}` — Update an existing product
+- `DELETE /products/{product_id}` — Delete a product
+- `GET /health` — Health check
+
+## Example Product JSON
+
+```json
+{
+  "name": "Sample Product",
+  "price": 19.99,
+  "description": "A sample product",
+  "quantity": 10
+}
+```
+
+## License
+
+MIT
